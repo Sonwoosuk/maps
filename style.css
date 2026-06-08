@@ -1,0 +1,493 @@
+/* ===========================
+   VINTAGEHOUSE — style.css
+   Modern Vintage / Dark Brown
+=========================== */
+
+:root {
+    --bg-deep:       #1a1410;
+    --bg-panel:      #221c16;
+    --bg-card:       #2c241c;
+    --bg-card-hover: #362d23;
+    --border:        #3d3028;
+    --border-light:  #4a3d32;
+  
+    --brown-primary: #8b6340;
+    --brown-light:   #b8895e;
+    --brown-pale:    #d4b08a;
+    --cream:         #e8dcc8;
+    --cream-muted:   #c4b49a;
+  
+    --text-primary:  #e8dcc8;
+    --text-secondary:#a89880;
+    --text-muted:    #6b5c4e;
+  
+    --accent:        #c9963a;
+    --accent-dark:   #9e7228;
+  
+    --font-display:  'Playfair Display', Georgia, serif;
+    --font-body:     'Cormorant Garamond', Georgia, serif;
+    --font-mono:     'DM Mono', monospace;
+  
+    --radius:        2px;
+    --transition:    0.24s ease;
+  }
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    letter-spacing: 0.01em;
+  }
+  
+  /* ── HEADER ── */
+  .site-header {
+    height: 56px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .header-inner {
+    max-width: 100%;
+    height: 100%;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--brown-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brown-pale);
+    letter-spacing: 0;
+    flex-shrink: 0;
+  }
+  
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  
+  .brand-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--cream);
+  }
+  
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+  
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .nav-item {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--transition);
+  }
+  
+  .nav-item:hover,
+  .nav-item.active {
+    color: var(--brown-pale);
+  }
+  
+  .nav-divider {
+    color: var(--border-light);
+    font-size: 10px;
+  }
+  
+  /* ── MAIN LAYOUT ── */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  
+  /* ── LEFT PANEL ── */
+  .panel-left {
+    width: 340px;
+    flex-shrink: 0;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  .panel-left::-webkit-scrollbar {
+    width: 3px;
+  }
+  .panel-left::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .panel-left::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 2px;
+  }
+  
+  /* ── SEARCH SECTION ── */
+  .search-section {
+    padding: 24px 24px 20px;
+  }
+  
+  .search-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  
+  .search-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-light);
+    background: var(--bg-card);
+  }
+  
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-primary);
+    caret-color: var(--accent);
+  }
+  
+  .search-input::placeholder {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  
+  .search-btn {
+    width: 44px;
+    background: var(--brown-primary);
+    border: none;
+    color: var(--cream);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  .search-btn:hover {
+    background: var(--brown-light);
+  }
+  
+  .search-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  
+  .radius-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .radius-select {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    color: var(--cream-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 8px;
+    cursor: pointer;
+    outline: none;
+  }
+  
+  .map-type-toggle {
+    display: flex;
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+  
+  .type-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  
+  .type-btn.active,
+  .type-btn:hover {
+    background: var(--brown-primary);
+    color: var(--cream);
+  }
+  
+  /* ── ORNAMENT DIVIDER ── */
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    margin: 4px 0;
+  }
+  
+  .divider-ornament .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  
+  .divider-ornament .ornament {
+    font-size: 6px;
+    color: var(--brown-primary);
+    margin: 0 10px;
+    opacity: 0.7;
+  }
+  
+  /* ── STORE LIST ── */
+  .store-list-section {
+    padding: 16px 0 0;
+    flex: 1;
+  }
+  
+  .list-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 24px 12px;
+  }
+  
+  .list-title {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+  }
+  
+  .list-count {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+  
+  .store-list {
+    list-style: none;
+  }
+  
+  .store-item {
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+  
+  .store-item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .store-item:hover,
+  .store-item.active {
+    background: var(--bg-card-hover);
+  }
+  
+  .store-item.active .store-item-inner {
+    border-left: 2px solid var(--accent);
+  }
+  
+  .store-item-inner {
+    padding: 16px 24px;
+    border-left: 2px solid transparent;
+    transition: border-color var(--transition);
+  }
+  
+  .store-number {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 5px;
+  }
+  
+  .store-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  
+  .store-area {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--brown-light);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  
+  .store-addr-short {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  
+  /* ── STORE DETAIL ── */
+  .store-detail {
+    border-top: 1px solid var(--border);
+  }
+  
+  .detail-inner {
+    padding: 20px 24px 28px;
+  }
+  
+  .detail-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  
+  .detail-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  
+  .detail-addr,
+  .detail-hours,
+  .detail-tel {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  
+  .detail-hours {
+    color: var(--brown-pale);
+  }
+  
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  
+  .tag-chip {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+  }
+  
+  /* ── MAP SECTION ── */
+  .map-section {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .map-overlay-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(232, 220, 200, 0.55);
+    pointer-events: none;
+    z-index: 5;
+    background: rgba(26, 20, 16, 0.5);
+    padding: 5px 10px;
+    backdrop-filter: blur(4px);
+  }
+  
+  /* ── CUSTOM INFO WINDOW (인포윈도우 커스텀은 JS에서 처리) ── */
+  
+  /* ── SCROLLBAR (Firefox) ── */
+  .panel-left {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-light) transparent;
+  }
+  
+  /* ── RESPONSIVE (기본 고정 레이아웃) ── */
+  @media (max-width: 768px) {
+    .layout {
+      flex-direction: column;
+    }
+    .panel-left {
+      width: 100%;
+      height: 45%;
+    }
+    .map-section {
+      height: 55%;
+    }
+  }

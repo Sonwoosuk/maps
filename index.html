@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VINTAGEHOUSE — Store Locator</title>
+
+  <!-- Naver Maps API -->
+  <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=rh0vwwuaal&submodules=geocoder"></script>
+
+  <!-- Google Fonts: 빈티지 모던 조합 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <div class="brand-text">
+          <span class="brand-name">VINTAGEHOUSE</span>
+          <span class="brand-sub">EST. 2018 — DAEJEON</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-item">COLLECTION</span>
+        <span class="nav-divider">·</span>
+        <span class="nav-item active">STORES</span>
+        <span class="nav-divider">·</span>
+        <span class="nav-item">ABOUT</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 레이아웃 -->
+  <main class="layout">
+
+    <!-- 좌측 패널 -->
+    <aside class="panel-left">
+
+      <!-- 검색 영역 -->
+      <section class="search-section">
+        <label class="search-label">FIND NEAR YOU</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="주소 또는 지역명 입력"
+          />
+          <button id="searchBtn" class="search-btn">→</button>
+        </div>
+        <div class="search-options">
+          <label class="radius-label">
+            반경
+            <select id="radiusSelect" class="radius-select">
+              <option value="500">500m</option>
+              <option value="1000" selected>1km</option>
+              <option value="2000">2km</option>
+              <option value="3000">3km</option>
+            </select>
+          </label>
+          <div class="map-type-toggle">
+            <button id="btnNormal" class="type-btn active" data-type="normal">일반</button>
+            <button id="btnSatellite" class="type-btn" data-type="satellite">위성</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 구분선 -->
+      <div class="divider-ornament">
+        <span class="line"></span>
+        <span class="ornament">◆</span>
+        <span class="line"></span>
+      </div>
+
+      <!-- 지점 목록 -->
+      <section class="store-list-section">
+        <div class="list-header">
+          <span class="list-title">OUR STORES</span>
+          <span class="list-count" id="storeCount">5 locations</span>
+        </div>
+        <ul class="store-list" id="storeList"></ul>
+      </section>
+
+      <!-- 선택된 지점 상세 -->
+      <section class="store-detail" id="storeDetail" style="display:none;">
+        <div class="divider-ornament">
+          <span class="line"></span>
+          <span class="ornament">◆</span>
+          <span class="line"></span>
+        </div>
+        <div class="detail-inner">
+          <p class="detail-tag">SELECTED STORE</p>
+          <h3 class="detail-name" id="detailName"></h3>
+          <p class="detail-addr" id="detailAddr"></p>
+          <p class="detail-hours" id="detailHours"></p>
+          <p class="detail-tel" id="detailTel"></p>
+          <div class="detail-tags" id="detailTags"></div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- 우측 지도 -->
+    <section class="map-section">
+      <div id="map"></div>
+      <div class="map-overlay-label">DAEJEON · STORE MAP</div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
